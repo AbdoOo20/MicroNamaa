@@ -28,3 +28,4 @@ Thumbs.db
 
 App_Data/
 /src/Bako.Api/Properties/PublishProfiles
+/src/MicroNamaa.Api/appsettings.json

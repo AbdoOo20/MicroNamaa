@@ -13,6 +13,7 @@ Authenticated endpoints need `Authorization: Bearer <accessToken>`.
 Paged endpoints return `data = { items, page, pageSize, totalCount, totalPages, hasNext, hasPrevious }` and accept `?page=1&pageSize=20&search=`.
 Enums are numbers; use `GET /api/lookups/enums` for names and values.
 `null` in a number or true/false field means 0 / false (the same as leaving it out).
+Every date the API returns is UTC and ends with `Z` (`2026-12-21T12:06:17.53Z`); show it in the user's local time.
 Money is LYD (3 decimals). Dates are UTC; `from`/`to` filters are Libyan dates (`yyyy-MM-dd`, both included).
 Phones are Libyan mobiles (`0912345678`, `+218912345678` and Arabic digits are accepted, stored as `09xxxxxxxx`).
 Images: DTOs return ready URLs (`imageUrl`, `avatarUrl`, `logoUrl`) served by `GET /api/files/...`; upload with
@@ -168,7 +169,7 @@ All reports accept `?from=&to=&branchId=` (last 30 days by default).
 | Settings | `GET /api/settings` (Store) · `PUT /api/settings` (Owner: profile, `taxRate`, `allowNegativeStock`, `defaultLowStockThreshold`, loyalty, `receiptFooter`) · `POST/DELETE /api/settings/logo` (Owner) |
 | Branches | `GET /api/branches` (Store) · `POST` (Owner: `name, city?, address?, phone?, defaultWarehouseId?, createWarehouse, isActive`) · `PUT /{id}` (Managers) · `DELETE /{id}` (Owner) · registers `POST /{id}/registers`, `PUT/DELETE /{id}/registers/{registerId}` |
 | Promotions | `GET /api/promotions?scope=&runningOnly=` (Store) · `POST/PUT/DELETE` (Managers): `name, type, value, scope (1 Order, 2 Product, 3 Category), productId?, categoryId?, minOrderAmount?, startsAt?, endsAt?, isActive` |
-| Audit log | `GET /api/audit-logs?entityName=&entityId=&userId=&from=&to=` (Owner) |
+| Audit log | `GET /api/audit-logs?entityName=&entityId=&action=&userId=&from=&to=` (Owner). Each row has `summary` (a ready Arabic sentence: «أحمد ناصر أضاف العميل «أحمد علي»»), `actionLabel`, `entityLabel`, `recordName` and `changes` [{ field, fieldLabel, oldValue, newValue }] with names instead of ids and Arabic labels instead of enum values. `oldValues`/`newValues` keep the raw JSON. |
 | Help center | `GET/POST /api/tickets` · `GET /api/tickets/{id}` · `POST /api/tickets/{id}/messages` · `POST /api/tickets/{id}/close` (owners and managers; admins answer) |
 
 ## Offline work and sync (desktop app; Store)

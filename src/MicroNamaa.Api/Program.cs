@@ -48,7 +48,12 @@ builder.Services.PostConfigure<StorageSettings>(settings => settings.RootPath = 
 
 builder.Services
     .AddControllers(options => options.Filters.Add<PermissionFilter>())
-    .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new NullAsDefaultConverterFactory()));
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new NullAsDefaultConverterFactory());
+
+        options.JsonSerializerOptions.Converters.Add(new UtcDateTimeConverter());
+    });
 
 builder.Services.AddApiResponses();
 
@@ -62,7 +67,7 @@ builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddScoped<IUserAppService, UserAppService>();
 
-builder.Services.AddSignalR();
+builder.Services.AddSignalR().AddJsonProtocol(options => options.PayloadSerializerOptions.Converters.Add(new UtcDateTimeConverter()));
 
 builder.Services.AddSingleton<INotificationPublisher, SignalRNotificationPublisher>();
 

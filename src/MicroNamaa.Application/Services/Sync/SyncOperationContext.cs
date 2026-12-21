@@ -9,7 +9,7 @@ namespace MicroNamaa.Application.Services.Sync;
 /// <summary>One operation being applied: its body and target, with "@keys" already replaced by server ids.</summary>
 public class SyncOperationContext(JsonElement? payload, long? targetId, DateTime? occurredAt, string? clientKey)
 {
-    public static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web) { Converters = { new NullAsDefaultConverterFactory() } };
+    public static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web) { Converters = { new NullAsDefaultConverterFactory(), new UtcDateTimeConverter() } };
 
     public DateTime? OccurredAt { get; } = occurredAt;
 

@@ -12,6 +12,8 @@ using MicroNamaa.Api.OpenApi;
 
 using MicroNamaa.Api.Services;
 
+using MicroNamaa.Application.Common;
+
 using MicroNamaa.Application;
 
 using MicroNamaa.Application.Abstractions;
@@ -44,7 +46,9 @@ builder.Services.Configure<StorageSettings>(builder.Configuration.GetSection(Sto
 
 builder.Services.PostConfigure<StorageSettings>(settings => settings.RootPath = Path.GetFullPath(settings.RootPath, builder.Environment.ContentRootPath));
 
-builder.Services.AddControllers(options => options.Filters.Add<PermissionFilter>());
+builder.Services
+    .AddControllers(options => options.Filters.Add<PermissionFilter>())
+    .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new NullAsDefaultConverterFactory()));
 
 builder.Services.AddApiResponses();
 

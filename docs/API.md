@@ -12,6 +12,7 @@ Failures use the same shape with `succeeded: false`, an HTTP status (400, 401, 4
 Authenticated endpoints need `Authorization: Bearer <accessToken>`.
 Paged endpoints return `data = { items, page, pageSize, totalCount, totalPages, hasNext, hasPrevious }` and accept `?page=1&pageSize=20&search=`.
 Enums are numbers; use `GET /api/lookups/enums` for names and values.
+`null` in a number or true/false field means 0 / false (the same as leaving it out).
 Money is LYD (3 decimals). Dates are UTC; `from`/`to` filters are Libyan dates (`yyyy-MM-dd`, both included).
 Phones are Libyan mobiles (`0912345678`, `+218912345678` and Arabic digits are accepted, stored as `09xxxxxxxx`).
 Images: DTOs return ready URLs (`imageUrl`, `avatarUrl`, `logoUrl`) served by `GET /api/files/...`; upload with

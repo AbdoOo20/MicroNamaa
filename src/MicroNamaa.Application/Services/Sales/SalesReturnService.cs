@@ -47,13 +47,15 @@ public class SalesReturnService(IUnitOfWork unitOfWork, IUserAppService userAppS
 
                     item.Total,
 
+                    item.Reason,
+
                     item.CreatedAt
                 }),
                 query.Page,
                 query.PageSize,
                 cancellationToken);
 
-        var items = page.Items.Select(row => new SalesReturnListItemDto(row.Id, SalesReturn.FormatCode(row.Number), row.SalesInvoiceId, SalesInvoice.FormatCode(row.InvoiceNumber), row.CustomerName, row.BranchName, row.RefundMethod, row.Units, row.Total, row.CreatedAt)).ToList();
+        var items = page.Items.Select(row => new SalesReturnListItemDto(row.Id, SalesReturn.FormatCode(row.Number), row.SalesInvoiceId, SalesInvoice.FormatCode(row.InvoiceNumber), row.CustomerName, row.BranchName, row.RefundMethod, row.Units, row.Total, row.Reason, row.CreatedAt)).ToList();
 
         return Result<PagedResult<SalesReturnListItemDto>>.Ok(new PagedResult<SalesReturnListItemDto>(items, page.Page, page.PageSize, page.TotalCount));
     }

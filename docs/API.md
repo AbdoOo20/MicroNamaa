@@ -84,7 +84,7 @@ Totals: `total = subtotal - itemsDiscount - orderDiscount - pointsDiscount + tax
 Statuses: 1 Draft, 2 Completed, 3 Cancelled.
 
 ## Returns (Store; cashiers for their branch)
-`GET /api/sales/returns?branchId=&customerId=&salesInvoiceId=&refundMethod=&from=&to=&search=` · `GET /api/sales/returns/{id}` ·
+`GET /api/sales/returns?branchId=&customerId=&salesInvoiceId=&refundMethod=&from=&to=&search=` (rows `{ id, code, salesInvoiceId, invoiceCode, customerName, branchName, refundMethod, unitsCount, total, reason, createdAt }`) · `GET /api/sales/returns/{id}` ·
 `POST /api/sales/returns` `{ salesInvoiceId, items: [{ salesInvoiceItemId, quantity, restock }], refundMethod, reason? }` ·
 `GET /api/sales/returns/export`. `refundMethod`: 1 Cash, 2 Card, 3 CustomerBalance. Each unit refunds what was really paid
 (discounts and tax shared over the lines); `restock: false` for damaged goods.

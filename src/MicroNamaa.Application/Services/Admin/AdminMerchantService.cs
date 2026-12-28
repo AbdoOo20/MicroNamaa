@@ -157,8 +157,8 @@ public class AdminMerchantService(IUnitOfWork unitOfWork, IMerchantProvisioningS
             merchant.Status = request.Status;
 
             var (title, body) = request.Status == MerchantStatus.Active
-                ? ("حسابك اتفعّل تاني", "تقدر ترجع تشتغل على النظام عادي.")
-                : ("حسابك اتوقف مؤقتاً", request.Note ?? "تواصل مع الدعم لمعرفة السبب.");
+                ? ("أُعيد تفعيل حسابك", "يمكنك متابعة العمل على النظام بشكل طبيعي.")
+                : ("أُوقف حسابك مؤقتًا", request.Note ?? "يُرجى التواصل مع الدعم لمعرفة السبب.");
 
             await unitOfWork.Repository<Notification>().AddAsync(NotificationFactory.ForMerchant(id, NotificationTypes.MerchantStatusChanged, title, body, RelatedTypes.Merchant, id), cancellationToken);
 
@@ -205,7 +205,7 @@ public class AdminMerchantService(IUnitOfWork unitOfWork, IMerchantProvisioningS
 
         merchant.SubscriptionReminderSentAt = null;
 
-        var body = merchant.SubscriptionEndsAt is { } ends ? $"الاشتراك ساري لحد {LibyaTime.ToLocal(ends):yyyy-MM-dd}." : "الاشتراك ساري من غير تاريخ انتهاء.";
+        var body = merchant.SubscriptionEndsAt is { } ends ? $"اشتراكك ساري حتى {LibyaTime.ToLocal(ends):yyyy-MM-dd}." : "اشتراكك ساري دون تاريخ انتهاء.";
 
         await unitOfWork.Repository<Notification>().AddAsync(NotificationFactory.ForMerchant(id, NotificationTypes.SubscriptionUpdated, "تم تحديث اشتراكك", body, RelatedTypes.Merchant, id), cancellationToken);
 

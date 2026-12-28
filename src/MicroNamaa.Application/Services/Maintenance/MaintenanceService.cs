@@ -48,9 +48,9 @@ public class MaintenanceService(IUnitOfWork unitOfWork, IOptions<PlatformSetting
 
             merchant.SubscriptionReminderSentAt = now;
 
-            await unitOfWork.Repository<Notification>().AddAsync(NotificationFactory.ForMerchant(merchant.Id, NotificationTypes.SubscriptionEnding, "اشتراكك قرّب يخلص", $"الاشتراك ينتهي يوم {endsOn}. تواصل معانا للتجديد عشان الشغل ما يقفش.", RelatedTypes.Merchant, merchant.Id), cancellationToken);
+            await unitOfWork.Repository<Notification>().AddAsync(NotificationFactory.ForMerchant(merchant.Id, NotificationTypes.SubscriptionEnding, "اقترب موعد انتهاء اشتراكك", $"ينتهي اشتراكك يوم {endsOn}. يُرجى التواصل معنا للتجديد حتى لا يتوقف العمل.", RelatedTypes.Merchant, merchant.Id), cancellationToken);
 
-            await unitOfWork.Repository<Notification>().AddAsync(NotificationFactory.ForAdmins(NotificationTypes.SubscriptionEnding, $"اشتراك {merchant.Name} ينتهي {endsOn}", null, RelatedTypes.Merchant, merchant.Id, merchant.Id), cancellationToken);
+            await unitOfWork.Repository<Notification>().AddAsync(NotificationFactory.ForAdmins(NotificationTypes.SubscriptionEnding, $"ينتهي اشتراك {merchant.Name} يوم {endsOn}", null, RelatedTypes.Merchant, merchant.Id, merchant.Id), cancellationToken);
         }
 
         if (merchants.Count > 0)

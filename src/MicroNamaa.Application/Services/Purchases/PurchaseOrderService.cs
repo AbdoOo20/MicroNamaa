@@ -277,7 +277,7 @@ public class PurchaseOrderService(IUnitOfWork unitOfWork, MerchantContext contex
 
         order.PaymentMethod = paid > 0 ? request.PaymentMethod : null;
 
-        await unitOfWork.Repository<Notification>().AddAsync(NotificationFactory.ForMerchant(order.MerchantId, NotificationTypes.PurchaseOrderDelivered, $"وصل طلب الشراء {order.Code}", $"من {supplier.Name} — {order.Items.Sum(item => item.Quantity)} قطعة دخلت المخزن.", RelatedTypes.PurchaseOrder, order.Id), cancellationToken);
+        await unitOfWork.Repository<Notification>().AddAsync(NotificationFactory.ForMerchant(order.MerchantId, NotificationTypes.PurchaseOrderDelivered, $"تم استلام طلب الشراء {order.Code}", $"من المورد {supplier.Name}، وأُضيفت إلى المخزن كمية إجمالية قدرها {order.Items.Sum(item => item.Quantity)}.", RelatedTypes.PurchaseOrder, order.Id), cancellationToken);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
@@ -445,7 +445,7 @@ public class PurchaseOrderService(IUnitOfWork unitOfWork, MerchantContext contex
     {
         var supplier = await unitOfWork.Repository<Supplier>().Query().Where(item => item.Id == order.SupplierId).Select(item => item.Name).FirstOrDefaultAsync(cancellationToken);
 
-        await unitOfWork.Repository<Notification>().AddAsync(NotificationFactory.ForMerchant(context.MerchantId, NotificationTypes.PurchaseOrderCreated, $"طلب شراء جديد {order.Code}", $"من {supplier} بقيمة {order.Total:0.###} د.ل", RelatedTypes.PurchaseOrder, order.Id), cancellationToken);
+        await unitOfWork.Repository<Notification>().AddAsync(NotificationFactory.ForMerchant(context.MerchantId, NotificationTypes.PurchaseOrderCreated, $"طلب شراء جديد {order.Code}", $"من المورد {supplier} بقيمة {order.Total:0.###} د.ل", RelatedTypes.PurchaseOrder, order.Id), cancellationToken);
     }
 
     private IQueryable<PurchaseOrder> Filter(PurchaseOrderQuery query)

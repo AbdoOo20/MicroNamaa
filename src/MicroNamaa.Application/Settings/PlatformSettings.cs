@@ -14,4 +14,7 @@ public class PlatformSettings
     public int SubscriptionReminderDays { get; set; } = 5;
 
     public int MaxUploadSizeMb { get; set; } = 5;
+
+    /// <summary>The site address (https://mininamaa.runasp.net). Image links start with it; left empty they stay relative (/api/files/...).</summary>
+    public string? PublicUrl { get; set; }
 }

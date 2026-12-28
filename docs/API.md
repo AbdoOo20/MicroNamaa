@@ -16,7 +16,8 @@ Enums are numbers; use `GET /api/lookups/enums` for names and values.
 Every date the API returns is UTC and ends with `Z` (`2026-12-21T12:06:17.53Z`); show it in the user's local time.
 Money is LYD (3 decimals). Dates are UTC; `from`/`to` filters are Libyan dates (`yyyy-MM-dd`, both included).
 Phones are Libyan mobiles (`0912345678`, `+218912345678` and Arabic digits are accepted, stored as `09xxxxxxxx`).
-Images: DTOs return ready URLs (`imageUrl`, `avatarUrl`, `logoUrl`) served by `GET /api/files/...`; upload with
+Images: DTOs return full ready URLs (`imageUrl`, `avatarUrl`, `logoUrl`, e.g. `https://mininamaa.runasp.net/api/files/products/11/image?v=...`)
+served by `GET /api/files/...`; the site address comes from `Platform:PublicUrl`. Upload with
 `multipart/form-data`, field `file`, JPG/PNG/WEBP up to 5 MB.
 List screens have a `/summary` endpoint for the cards and the tab counts (`tabs: [{ key, count }]`) and an `/export` endpoint (CSV).
 

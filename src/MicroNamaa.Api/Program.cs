@@ -87,6 +87,8 @@ builder.Services.AddHostedService<MaintenanceWorker>();
 
 var app = builder.Build();
 
+FileUrls.UseBaseUrl(builder.Configuration[$"{PlatformSettings.SectionName}:{nameof(PlatformSettings.PublicUrl)}"]);
+
 await app.Services.MigrateDatabaseAsync();
 
 await app.Services.SeedPlatformAdminAsync();

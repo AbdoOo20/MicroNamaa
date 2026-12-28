@@ -123,7 +123,7 @@ public class TicketService(IUnitOfWork unitOfWork, IUserAppService userAppServic
         ticket.Status = isAdmin ? TicketStatus.Answered : TicketStatus.Open;
 
         var notification = isAdmin
-            ? NotificationFactory.ForUser(ticket.OpenedById, NotificationTypes.TicketReply, $"رد من {supportName}: {ticket.Subject}", Shorten(body), RelatedTypes.Ticket, ticket.Id)
+            ? NotificationFactory.ForUser(ticket.OpenedById, NotificationTypes.TicketReply, $"ردٌّ من {supportName}: {ticket.Subject}", Shorten(body), RelatedTypes.Ticket, ticket.Id)
             : NotificationFactory.ForAdmins(NotificationTypes.TicketReply, $"رد جديد: {ticket.Subject}", Shorten(body), RelatedTypes.Ticket, ticket.Id, ticket.MerchantId);
 
         await unitOfWork.Repository<Notification>().AddAsync(notification, cancellationToken);

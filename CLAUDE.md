@@ -33,7 +33,7 @@ Read `docs/Architecture.md` (how it works) and `docs/API.md` (endpoints) first.
 - Entities use the `MicroNamaa.Domain.Entities` namespace whatever their folder.
 - A blank line between statements, between properties, and between `using` directives (same style as Bako).
 - File-scoped namespaces, primary constructors, no unused usings. The build must have 0 warnings (`EnforceCodeStyleInBuild`).
-- API messages are English; notification titles and bodies shown to users are Arabic.
+- API messages are English; every Arabic text the backend returns (notifications, audit log labels, default names) is Modern Standard Arabic (فصحى), never dialect.
 - Uploads (images only) go through `ImageUploads` / `IFileStorage`; never serve them as static files (`FilesController`).
 - `[Authorize]` on a class and on an action are combined with AND: an action can narrow access, never widen it.
 

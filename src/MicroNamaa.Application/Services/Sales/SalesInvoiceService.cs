@@ -276,7 +276,7 @@ public class SalesInvoiceService(IUnitOfWork unitOfWork, MerchantContext context
 
         invoice.CancelReason = request.Reason.Trim();
 
-        await unitOfWork.Repository<Notification>().AddAsync(NotificationFactory.ForMerchant(invoice.MerchantId, NotificationTypes.SalesInvoiceCancelled, $"اتلغت الفاتورة {invoice.Code}", $"{invoice.Total:0.###} د.ل — {invoice.CancelReason}", RelatedTypes.SalesInvoice, invoice.Id), cancellationToken);
+        await unitOfWork.Repository<Notification>().AddAsync(NotificationFactory.ForMerchant(invoice.MerchantId, NotificationTypes.SalesInvoiceCancelled, $"أُلغيت الفاتورة {invoice.Code}", $"{invoice.Total:0.###} د.ل — {invoice.CancelReason}", RelatedTypes.SalesInvoice, invoice.Id), cancellationToken);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 

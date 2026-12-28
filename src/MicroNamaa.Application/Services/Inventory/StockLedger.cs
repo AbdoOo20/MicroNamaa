@@ -131,12 +131,12 @@ public class StockLedger(IUnitOfWork unitOfWork)
 
             if (after <= 0 && before > 0)
             {
-                alert = NotificationFactory.ForMerchant(product.MerchantId, NotificationTypes.OutOfStock, $"نفد المخزون: {product.Name}", "الكمية المتاحة وصلت صفر، اعمل طلب شراء من المورد.", RelatedTypes.Product, group.Key);
+                alert = NotificationFactory.ForMerchant(product.MerchantId, NotificationTypes.OutOfStock, $"نفد المخزون: {product.Name}", "نفدت الكمية المتاحة، يُرجى إنشاء طلب شراء من المورد.", RelatedTypes.Product, group.Key);
             }
 
             else if (after > 0 && after <= threshold && before > threshold)
             {
-                alert = NotificationFactory.ForMerchant(product.MerchantId, NotificationTypes.LowStock, $"مخزون قليل: {product.Name}", $"باقي {after} قطعة بس.", RelatedTypes.Product, group.Key);
+                alert = NotificationFactory.ForMerchant(product.MerchantId, NotificationTypes.LowStock, $"انخفاض المخزون: {product.Name}", $"الكمية المتبقية: {after} فقط.", RelatedTypes.Product, group.Key);
             }
 
             if (alert is not null)

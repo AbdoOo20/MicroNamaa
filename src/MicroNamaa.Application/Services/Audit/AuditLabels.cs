@@ -35,7 +35,7 @@ public static class AuditLabels
 
         "Branch" => "الفرع",
 
-        "Register" => "الكاشير",
+        "Register" => "نقطة البيع",
 
         "Category" => "التصنيف",
 
@@ -78,9 +78,9 @@ public static class AuditLabels
 
         ["BusinessName"] = "اسم النشاط",
 
-        ["Phone"] = "الموبايل",
+        ["Phone"] = "رقم الهاتف",
 
-        ["PhoneNumber"] = "الموبايل",
+        ["PhoneNumber"] = "رقم الهاتف",
 
         ["Email"] = "البريد",
 
@@ -122,13 +122,13 @@ public static class AuditLabels
 
         ["WarehouseId"] = "المخزن",
 
-        ["DefaultWarehouseId"] = "مخزن البيع",
+        ["DefaultWarehouseId"] = "مخزن البيع الافتراضي",
 
         ["BranchId"] = "الفرع",
 
-        ["RegisterId"] = "الكاشير",
+        ["RegisterId"] = "نقطة البيع",
 
-        ["CashierId"] = "الكاشير",
+        ["CashierId"] = "أمين الصندوق",
 
         ["Capacity"] = "السعة",
 
@@ -190,7 +190,7 @@ public static class AuditLabels
 
         ["TenderedAmount"] = "المبلغ المستلم",
 
-        ["ChangeAmount"] = "الباقي للعميل",
+        ["ChangeAmount"] = "الباقي المُعاد للعميل",
 
         ["ReturnedAmount"] = "المرتجع",
 
@@ -220,7 +220,7 @@ public static class AuditLabels
 
         ["JobTitle"] = "المسمى الوظيفي",
 
-        ["MonthlyTarget"] = "التارجت الشهري",
+        ["MonthlyTarget"] = "الهدف الشهري",
 
         ["SubscriptionEndsAt"] = "انتهاء الاشتراك",
 
@@ -228,7 +228,7 @@ public static class AuditLabels
 
         ["MaxUsers"] = "أقصى عدد مستخدمين",
 
-        ["AllowNegativeStock"] = "السماح بمخزون بالسالب",
+        ["AllowNegativeStock"] = "السماح بالمخزون السالب",
 
         ["DefaultLowStockThreshold"] = "حد المخزون القليل الافتراضي",
 
@@ -248,7 +248,7 @@ public static class AuditLabels
 
         ["Category"] = "التصنيف",
 
-        ["Area"] = "الشاشة",
+        ["Area"] = "القسم",
 
         ["Actions"] = "الصلاحيات",
 
@@ -264,9 +264,9 @@ public static class AuditLabels
 
         ["PointsReversed"] = "النقاط المرجعة",
 
-        ["OpenedById"] = "فتحها",
+        ["OpenedById"] = "مقدِّم التذكرة",
 
-        ["AnsweredById"] = "رد عليها",
+        ["AnsweredById"] = "المجيب",
 
         ["Answer"] = "الرد"
     };
@@ -368,15 +368,15 @@ public static class AuditLabels
 
         TicketCategory.General => "عام",
 
-        PaymentMethod.Cash => "كاش",
+        PaymentMethod.Cash => "نقدًا",
 
         PaymentMethod.Card => "بطاقة",
 
-        PaymentMethod.Deferred => "آجل",
+        PaymentMethod.Deferred => "بالآجل",
 
         PaymentMethod.BankTransfer => "تحويل بنكي",
 
-        RefundMethod.Cash => "كاش",
+        RefundMethod.Cash => "نقدًا",
 
         RefundMethod.Card => "بطاقة",
 
